@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Academic Pipeline</title>
+    <link rel="manifest" th:href="@{/manifest.json}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="auth-page">
+<main class="auth-card">
+    <div class="brand-block">
+        <span class="brand-mark">AP</span>
+        <h1>Academic Pipeline</h1>
+        <p>Base acadêmica simples, estável e pronta para crescer.</p>
+    </div>
+
+    <div th:if="${param.error}" class="alert alert-error">E-mail ou senha inválidos.</div>
+    <div th:if="${param.logout}" class="alert alert-success">Você saiu da plataforma.</div>
+    <div th:if="${successMessage}" class="alert alert-success" th:text="${successMessage}"></div>
+
+    <form th:action="@{/login}" method="post" class="form-stack">
+        <label>
+            E-mail
+            <input type="email" name="email" autocomplete="email" required>
+        </label>
+        <label>
+            Senha
+            <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="btn btn-primary">Entrar</button>
+    </form>
+
+    <p class="muted center">Ainda não tem conta? <a th:href="@{/register}">Criar cadastro</a></p>
+</main>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

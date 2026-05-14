@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Academic Pipeline</title>
+    <link rel="manifest" th:href="@{/manifest.json}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-mark">AP</span>
+            <strong>Academic Pipeline</strong>
+        </div>
+        <nav class="sidebar-nav">
+            <a th:href="@{/dashboard}" class="active">Projetos</a>
+            <a th:href="@{/projects/new}">Novo projeto</a>
+        </nav>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-outline full" type="submit">Sair</button>
+        </form>
+    </aside>
+
+    <main class="content">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow">Dashboard</p>
+                <h1>Projetos acadêmicos</h1>
+                <p class="muted">Gerencie rascunhos, textos e exportações DOCX simples.</p>
+            </div>
+            <a th:href="@{/projects/new}" class="btn btn-primary">+ Novo projeto</a>
+        </header>
+
+        <section class="grid-cards" th:if="${!projects.isEmpty()}">
+            <article class="project-card" th:each="project : ${projects}">
+                <span class="badge" th:text="${project.type.displayName}">Artigo</span>
+                <h2 th:text="${project.title}">Título</h2>
+                <p th:text="${project.theme}">Tema</p>
+                <div class="card-actions">
+                    <a class="btn btn-secondary" th:href="@{/projects/{id}/edit(id=${project.id})}">Editar</a>
+                    <a class="btn btn-outline" th:href="@{/projects/{id}/export-docx(id=${project.id})}">DOCX</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="empty-state" th:if="${projects.isEmpty()}">
+            <h2>Nenhum projeto criado ainda.</h2>
+            <p>Comece com um rascunho simples e evolua o sistema com segurança.</p>
+            <a th:href="@{/projects/new}" class="btn btn-primary">Criar primeiro projeto</a>
+        </section>
+    </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

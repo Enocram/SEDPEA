@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+    <title>Projeto | Academic Pipeline</title>
+    <link rel="manifest" th:href="@{/manifest.json}">
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-mark">AP</span>
+            <strong>Academic Pipeline</strong>
+        </div>
+        <nav class="sidebar-nav">
+            <a th:href="@{/dashboard}">Projetos</a>
+            <a th:href="@{/projects/new}" th:classappend="${isNew} ? 'active' : ''">Novo projeto</a>
+        </nav>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-outline full" type="submit">Sair</button>
+        </form>
+    </aside>
+
+    <main class="content editor-content">
+        <header class="page-header">
+            <div>
+                <p class="eyebrow" th:text="${isNew} ? 'Novo projeto' : 'Editor'">Editor</p>
+                <h1 th:text="${project.title}">Projeto</h1>
+                <p class="muted">Autosave básico ativo após o primeiro salvamento.</p>
+            </div>
+            <a th:href="@{/dashboard}" class="btn btn-outline">Voltar</a>
+        </header>
+
+        <div th:if="${param.saved}" class="alert alert-success">Projeto salvo com sucesso.</div>
+        <div id="autosave-status" class="autosave-status" aria-live="polite"></div>
+
+        <section class="editor-grid">
+            <form class="panel form-stack"
+                  data-project-form
+                  th:data-project-id="${project.id}"
+                  th:action="${isNew} ? @{/projects} : @{/projects/{id}(id=${project.id})}"
+                  th:object="${project}"
+                  method="post">
+
+                <input type="hidden" th:field="*{id}">
+
+                <label>
+                    Título
+                    <input type="text" th:field="*{title}" required>
+                </label>
+
+                <label>
+                    Tema
+                    <input type="text" th:field="*{theme}" placeholder="Ex.: IA aplicada à educação superior">
+                </label>
+
+                <label>
+                    Tipo
+                    <select th:field="*{type}">
+                        <option th:each="type : ${projectTypes}"
+                                th:value="${type}"
+                                th:text="${type.displayName}">Artigo</option>
+                    </select>
+                </label>
+
+                <label>
+                    Texto principal
+                    <textarea th:field="*{mainText}" rows="12" data-count-source placeholder="Comece seu rascunho aqui..."></textarea>
+                    <span class="word-counter"><strong id="word-count">0</strong> palavras</span>
+                </label>
+
+                <label>
+                    Objetivos
+                    <textarea th:field="*{objectives}" rows="5" placeholder="Objetivo geral e objetivos específicos"></textarea>
+                </label>
+
+                <label>
+                    Metodologia
+                    <textarea th:field="*{methodology}" rows="5" placeholder="Procedimentos metodológicos"></textarea>
+                </label>
+
+                <label>
+                    Referências
+                    <textarea th:field="*{references}" rows="5" placeholder="Referências iniciais"></textarea>
+                </label>
+
+                <div class="action-row">
+                    <button type="submit" class="btn btn-primary" th:text="${isNew} ? 'Criar projeto' : 'Salvar alterações'">Salvar</button>
+                    <a th:if="${!isNew}" class="btn btn-secondary" th:href="@{/projects/{id}/export-docx(id=${project.id})}">Exportar DOCX</a>
+                </div>
+            </form>
+
+            <aside class="panel assistant-panel">
+                <h2>IA MOCK</h2>
+                <p class="muted">Fluxo simulado para validar a arquitetura antes da integração real.</p>
+
+                <div th:if="${isNew}" class="notice">
+                    Salve o projeto uma vez para usar sugestões MOCK e exportação DOCX.
+                </div>
+
+                <form th:if="${!isNew}" th:action="@{/projects/{id}/ai/suggest(id=${project.id})}" method="post" class="form-stack compact">
+                    <label>
+                        Prompt
+                        <select name="promptKey">
+                            <option value="diagnostico">Diagnóstico</option>
+                            <option value="objetivos">Objetivos</option>
+                        </select>
+                    </label>
+                    <button class="btn btn-secondary" type="submit">Gerar sugestão MOCK</button>
+                </form>
+
+                <div th:if="${aiResponse}" class="ai-response">
+                    <h3 th:text="${aiResponse.title}">Resposta IA MOCK</h3>
+                    <pre th:text="${aiResponse.content}"></pre>
+                </div>
+
+                <form th:if="${!isNew}" th:action="@{/projects/{id}/delete(id=${project.id})}" method="post" onsubmit="return confirm('Deseja remover este projeto?')">
+                    <button type="submit" class="btn btn-danger full">Excluir projeto</button>
+                </form>
+            </aside>
+        </section>
+    </main>
+</div>
+<script th:src="@{/js/app.js}"></script>
+</body>
+</html>

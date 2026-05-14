@@ -1,0 +1,17 @@
+{
+  "name": "Academic Pipeline Platform",
+  "short_name": "AcademicPipeline",
+  "description": "MVP acadêmico com Spring Boot, Thymeleaf e IA MOCK.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#304ffe",
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

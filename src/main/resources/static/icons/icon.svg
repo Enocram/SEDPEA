@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Academic Pipeline">
+  <rect width="512" height="512" rx="112" fill="#304ffe"/>
+  <path d="M135 353L226 139h60l91 214h-57l-18-47h-94l-18 47h-55zm89-91h62l-31-79-31 79z" fill="#ffffff"/>
+  <path d="M158 383h196" stroke="#ffffff" stroke-width="28" stroke-linecap="round" opacity="0.85"/>
+</svg>

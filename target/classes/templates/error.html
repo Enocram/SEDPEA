@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erro | Academic Pipeline</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body class="auth-page">
+<main class="auth-card">
+    <span class="brand-mark">AP</span>
+    <h1>Algo precisa de atenção</h1>
+    <p class="muted">Status: <strong th:text="${status}">500</strong></p>
+    <div class="alert alert-error" th:text="${message}">Erro inesperado.</div>
+    <a class="btn btn-primary" th:href="@{/dashboard}">Voltar ao dashboard</a>
+</main>
+</body>
+</html>
